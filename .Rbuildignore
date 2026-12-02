@@ -18,3 +18,4 @@
 ^vignettes/articles$
 ^vignettes/\.RData$
 ^workflow$
+^cran-comments\.md$

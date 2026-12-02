@@ -10,7 +10,7 @@ Authors@R: c(
            comment = c(ORCID = "https://orcid.org/0000-0002-2085-9141")),
     person(given = "Fabian",
            family = "Correa-Morales",
-           role = c("ctb"),
+           role = c("aut"),
            email = "fabiancorrea@msn.com",
            comment = c(ORCID = "https://orcid.org/0000-0002-6193-1242")),
     person(given = "Heron",
