@@ -27,6 +27,7 @@ authors:
   - family-names: "Dávalos Becerril"
     given-names: "Eduardo"
     orcid: "https://orcid.org/0009-0005-6540-8626"
+    affiliation: "Centro Nacional de Programas Preventivos y Control de Enfermedades, Ciudad de México, México"
 repository-code: "https://github.com/fdzul/dengueriskcdmx"
 license: MIT
 keywords:
