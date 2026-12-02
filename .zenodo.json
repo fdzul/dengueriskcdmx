@@ -42,12 +42,5 @@
     "machine learning",
     "Mexico City"
   ],
-  "language": "eng",
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/fdzul/dengueriskcdmx-py",
-      "relation": "isCompatibleWith",
-      "scheme": "url"
-    }
-  ]
+  "language": "eng"
 }
