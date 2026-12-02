@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "dengueriskcdmx: Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area"
 type: software
 version: 0.1.0
-date-released: "2026-11-05"
+date-released: "2026-12-01"
 authors:
   - family-names: "Dzul Manzanilla"
     given-names: "Felipe Antonio"
