@@ -5,11 +5,14 @@
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/hs_ae_aegypti.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/hs_dengue.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/index.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/articles/introduction.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/ml_code_ae_aegypti.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/articles/ml_code_aedes.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/ml_code_dengue.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/articles/risk_dengue.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/authors.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/index.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/news/index.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/ae_aegypti_2017_2024.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/ae_aegypti_2017_2024_test.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/ae_aegypti_2017_2024_train.html</loc></url>
@@ -19,5 +22,10 @@
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/aoi.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/dengueriskcdmx-package.html</loc></url>
 <url><loc>https://fdzul.github.io/dengueriskcdmx/reference/index.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/reference/metrics_class.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/reference/plot_taylor.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/reference/plot_topsis.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/reference/taylor_stats.html</loc></url>
+<url><loc>https://fdzul.github.io/dengueriskcdmx/reference/topsis_rank.html</loc></url>
 </urlset>
 

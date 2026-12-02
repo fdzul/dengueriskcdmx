@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area • dengueriskcdmx</title>
+<title>Dengue Transmission Risk Map of the Mexico City Metropolitan Area • dengueriskcdmx</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -15,9 +15,9 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area">
-<meta name="description" content="Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the Quarto code of the machine-learning workflow (in the vignettes). Also provides, in inst/extdata, the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.">
-<meta property="og:description" content="Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the Quarto code of the machine-learning workflow (in the vignettes). Also provides, in inst/extdata, the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Dengue Transmission Risk Map of the Mexico City Metropolitan Area">
+<meta name="description" content="Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the code of the machine-learning workflow (available as an article on the package website). Also provides, in inst/extdata, the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.">
+<meta property="og:description" content="Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the code of the machine-learning workflow (available as an article on the package website). Also provides, in inst/extdata, the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.">
 <meta property="og:image" content="https://fdzul.github.io/dengueriskcdmx/logo.png">
 </head>
 <body>
@@ -43,8 +43,8 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/hs_ae_aegypti.html">Habitat Suitability of Aedes aegypti</a></li>
     <li><a class="dropdown-item" href="articles/hs_dengue.html">Habitat Suitability of Dengue</a></li>
-    <li><a class="dropdown-item" href="articles/ml_code_ae_aegypti.html">Ecological Niche Model of *Aedes aegypti* in the Metropolitan Area of Mexico City using Machine Learning (2017-2024)</a></li>
-    <li><a class="dropdown-item" href="articles/ml_code_dengue.html">Ecological Niche Model of Confirmed Imported Dengue Cases in the Metropolitan Area of Mexico City using Machine Learning (2023-2024)</a></li>
+    <li><a class="dropdown-item" href="articles/introduction.html">Introduction to dengueriskcdmx</a></li>
+    <li><a class="dropdown-item" href="articles/ml_code_aedes.html">Ecological Niche Model of *Aedes aegypti* in the Metropolitan Area of Mexico City using Machine Learning (2017-2024)</a></li>
     <li><a class="dropdown-item" href="articles/risk_dengue.html">Risk Map of Dengue Transmission in the Metropolitan Area of Mexico City</a></li>
   </ul>
 </li>
@@ -79,6 +79,7 @@
 <!-- badges: start -->
 
 <p>Data, rasters and code for supporting the <strong>Risk Map of Dengue Transmission in the Metropolitan Area of Mexico City</strong>.</p>
+<p>dengueriskcdmx is part of the <a href="https://fdzul.github.io/dengueverse/" class="external-link">dengueverse</a>, a set of R and Python packages for the analysis of dengue transmission in Mexico.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -123,7 +124,7 @@
 </tbody>
 </table>
 <p>Each data set has the class (<code>presence</code> / <code>pseudoabs</code>), nine predictors (<code>built</code>, <code>tree</code>, <code>ndvi</code>, <code>prcp</code>, <code>ia</code>, <code>ice</code>, <code>im</code>, <code>pop</code>, <code>hfp</code>) and the point geometry. The partition is 80/20, stratified by class, with seed 12345.</p>
-<p>The Quarto code of the machine-learning workflow (<code>ml_code_ae_aegypti.qmd</code> and <code>ml_code_dengue.qmd</code>) is provided as vignettes.</p>
+<p>The code of the <em>Ae. aegypti</em> machine-learning workflow (<code>ml_code_aedes.qmd</code>) is available as an article on the <a href="https://fdzul.github.io/dengueriskcdmx/">package website</a>.</p>
 <p>Three rasters (about 500 m) are shipped in <code>inst/extdata</code>, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models:</p>
 <table class="table">
 <thead><tr>
@@ -150,7 +151,7 @@
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">dengueriskcdmx</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/fdzul/dengueriskcdmx" class="external-link">dengueriskcdmx</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># ovitrap data</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">ae_aegypti_2017_2024</span><span class="op">$</span><span class="va">class</span><span class="op">)</span></span>
@@ -183,6 +184,8 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
+<li><a href="https://github.com/fdzul/dengueriskcdmx/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/fdzul/dengueriskcdmx/issues" class="external-link">Report a bug</a></li>
 <li><a href="https://github.com/fdzul/dengueriskcdmx-py" class="external-link">Python version</a></li>
 <li><a href="https://fdzul.r-universe.dev/dengueriskcdmx" class="external-link">R-universe</a></li>
 </ul>
@@ -207,7 +210,7 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Felipe Antonio Dzul Manzanilla <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/orcid.org/0000-0002-2085-9141" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Felipe Antonio Dzul Manzanilla <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/https://orcid.org/0000-0002-2085-9141" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>

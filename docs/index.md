@@ -3,12 +3,15 @@
 Data, rasters and code for supporting the **Risk Map of Dengue
 Transmission in the Metropolitan Area of Mexico City**.
 
+dengueriskcdmx is part of the
+[dengueverse](https://fdzul.github.io/dengueverse/), a set of R and
+Python packages for the analysis of dengue transmission in Mexico.
+
 ## Installation
 
-``` r
-# install.packages("remotes")
-remotes::install_github("fdzul/dengueriskcdmx")
-```
+\
+`# install.packages("remotes")`\
+`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"fdzul/dengueriskcdmx"``)`
 
 ## What is included
 
@@ -25,9 +28,9 @@ Each data set has the class (`presence` / `pseudoabs`), nine predictors
 the point geometry. The partition is 80/20, stratified by class, with
 seed 12345.
 
-The Quarto code of the machine-learning workflow
-(`ml_code_ae_aegypti.qmd` and `ml_code_dengue.qmd`) is provided as
-vignettes.
+The code of the *Ae. aegypti* machine-learning workflow
+(`ml_code_aedes.qmd`) is available as an article on the [package
+website](https://fdzul.github.io/dengueriskcdmx/).
 
 Three rasters (about 500 m) are shipped in `inst/extdata`, all derived
 from the consensus (mean of the probabilities) of Random Forest,
@@ -41,16 +44,15 @@ LightGBM and XGBoost models:
 
 ## Example
 
-``` r
-library(dengueriskcdmx)
-
-# ovitrap data
-table(ae_aegypti_2017_2024$class)
-
-# rasters (requires the terra package)
-r <- ae_raster("aedes")
-terra::plot(r)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dengueriskcdmx`](https://github.com/fdzul/dengueriskcdmx)`)`\
+\
+`# ovitrap data`\
+[`table`](https://rdrr.io/r/base/table.html)`(``ae_aegypti_2017_2024``$``class``)`\
+\
+`# rasters (requires the terra package)`\
+`r`` ``<-`` `[`ae_raster`](https://fdzul.github.io/dengueriskcdmx/reference/ae_raster.md)`(``"aedes"``)`\
+`terra``::`[`plot`](https://rspatial.github.io/terra/reference/plot.html)`(``r``)`
 
 ## Data availability
 

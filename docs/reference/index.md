@@ -16,3 +16,13 @@
   : Path to a raster shipped with the package
 - [`aoi`](https://fdzul.github.io/dengueriskcdmx/reference/aoi.md) :
   Study area
+- [`metrics_class()`](https://fdzul.github.io/dengueriskcdmx/reference/metrics_class.md)
+  : Performance metrics of a presence/pseudo-absence classifier
+- [`plot_taylor()`](https://fdzul.github.io/dengueriskcdmx/reference/plot_taylor.md)
+  : Taylor diagram
+- [`plot_topsis()`](https://fdzul.github.io/dengueriskcdmx/reference/plot_topsis.md)
+  : Bar plot of a TOPSIS ranking
+- [`taylor_stats()`](https://fdzul.github.io/dengueriskcdmx/reference/taylor_stats.md)
+  : Statistics for a Taylor diagram
+- [`topsis_rank()`](https://fdzul.github.io/dengueriskcdmx/reference/topsis_rank.md)
+  : Multi-criteria ranking of alternatives with TOPSIS
