@@ -13,7 +13,7 @@ navbar:
       aria-label: GitHub
     python:
       icon: fab fa-python fa-lg
-      href: https://github.com/fdzul/dengueriskcdmx-py
+      href: https://fdzul.github.io/dengueriskcdmx-py/
       aria-label: Python version
     rproject:
       icon: fab fa-r-project fa-lg

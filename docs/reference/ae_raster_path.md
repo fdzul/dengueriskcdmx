@@ -24,5 +24,5 @@ Character path to the GeoTIFF in `inst/extdata`.
 
 ``` r
 ae_raster_path("risk")
-#> [1] "/private/var/folders/jn/bfwcn2ls0sdclpxn9r_gkbz00000gn/T/RtmpJXlF7M/temp_libpath81dc157fc50d/dengueriskcdmx/extdata/epidemiological_risk.tif"
+#> [1] "/private/var/folders/jn/bfwcn2ls0sdclpxn9r_gkbz00000gn/T/RtmpBdrBBm/temp_libpathbc725531f6be/dengueriskcdmx/extdata/epidemiological_risk.tif"
 ```
