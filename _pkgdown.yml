@@ -22,6 +22,8 @@ navbar:
 home:
   links:
   - text: Python version
-    href: https://github.com/fdzul/dengueriskcdmx-py
+    href: https://fdzul.github.io/dengueriskcdmx-py/
+  - text: dengueverse
+    href: https://fdzul.github.io/dengueverse/
   - text: R-universe
     href: https://fdzul.r-universe.dev/dengueriskcdmx
