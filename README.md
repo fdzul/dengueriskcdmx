@@ -4,8 +4,9 @@
 [![R-universe](https://fdzul.r-universe.dev/badges/dengueriskcdmx)](https://fdzul.r-universe.dev/dengueriskcdmx)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://fdzul.github.io/dengueriskcdmx/LICENSE.html)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![Python version](https://img.shields.io/badge/Python%20version-dengueriskcdmx--py-3776AB?logo=python&logoColor=white)](https://github.com/fdzul/dengueriskcdmx-py)
+[![Python version](https://img.shields.io/badge/Python%20version-dengueriskcdmx--py-3776AB?logo=python&logoColor=white)](https://fdzul.github.io/dengueriskcdmx-py/)
 [![Docs](https://img.shields.io/badge/docs-pkgdown-1f4e79)](https://fdzul.github.io/dengueriskcdmx/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739599.svg)](https://doi.org/10.5281/zenodo.24739599)
 <!-- badges: end -->
 
 Data, rasters and code for supporting the **Risk Map of Dengue Transmission in the Metropolitan Area of Mexico City**.
@@ -64,7 +65,9 @@ An interactive version of the maps is available at <https://eclectic-alfajores-0
 
 ## Citation
 
-Dzul-Manzanilla F, Correa-Morales F. Risk Map of Dengue Transmission in the Metropolitan Area of Mexico City (under review).
+Software: please cite the Zenodo DOI, [10.5281/zenodo.24739599](https://doi.org/10.5281/zenodo.24739599) (all versions).
+
+Article: Dzul Manzanilla FA, Correa-Morales F, Huerta H, Mejía-Guevara MD, Gómez-Dantés H, Dávalos Becerril E. Risk Map of Dengue Transmission in the Metropolitan Area of Mexico City (under review).
 
 ## License
 
