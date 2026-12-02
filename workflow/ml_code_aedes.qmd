@@ -19,9 +19,15 @@ execute:
 
 Predict the probability of the presence of *Aedes aegypti* in the Mexico City Metropolitan Area using Machine Learning
 
+::: {.callout-note}
+## What is run in this article
+
+All the code of the workflow is shown, but only the parts needed for **random forest, LightGBM and XGBoost** (the three algorithms whose mean is the *Ae. aegypti* probability surface of the risk map) are executed. For these three, the hyperparameters are the final values selected by Bayesian optimisation in the primary scenario (spatial-block cross-validation, 2 km buffer, no circular predictors), and the tuning code is displayed but not run. The other nine algorithms, the versions with class balancing and the tuning take hours and are shown only as code. To run everything, download this file and set `eval: true` in the header. Because the models are refitted, the metrics can differ slightly from those of the supplementary material (random elements of the algorithms).
+:::
+
 ## Load the pkg
 
-```{r setup, warning=FALSE, message=FALSE, error=TRUE}
+```{r setup, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 ## R
 library(tidyverse) 
 library(magrittr) 
@@ -41,7 +47,7 @@ data_2025 <- dengueriskcdmx::ae_aegypti_2025
 
 ## Load the dengue dataset and the area of interes
 
-```{r load_dataset, warning=FALSE, message=FALSE, error=TRUE}
+```{r load_dataset, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 
 # Step 1.1 load the dataset ####
 # The package data already exclude the circular predictors (temperature,
@@ -205,7 +211,7 @@ data |>
 
 Initial split
 
-```{r train_test, warning=FALSE, message=FALSE, error=TRUE}
+```{r train_test, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 # . Train-Test Split ####
 set.seed(12345) # Semilla para aleatorios
 split <- data |>
@@ -215,14 +221,14 @@ split <- data |>
 
 Train
 
-```{r}
+```{r, eval=TRUE}
 train <- rsample::training(split)
 dim(train)
 ```
 
 Test
 
-```{r}
+```{r, eval=TRUE}
 test <- rsample::testing(split)
 dim(test)
 ```
@@ -231,7 +237,7 @@ dim(test)
 
 #### Without Balance
 
-```{r preprocesamiento, warning=FALSE, message=FALSE,error=TRUE }
+```{r preprocesamiento, eval=TRUE, warning=FALSE, message=FALSE,error=TRUE }
 receta <- train |>
     sf::st_drop_geometry() |>
     #dplyr::select(class, dplyr::starts_with("bio")) |>
@@ -267,7 +273,7 @@ receta <- train |>
     recipes::step_nzv(all_predictors())
 ```
 
-```{r receta, warning=FALSE, message=FALSE, }
+```{r receta, eval=TRUE, warning=FALSE, message=FALSE, }
 receta 
 receta  |>
     recipes::prep() |>
@@ -331,7 +337,7 @@ receta_upsamping  |>
 
 #### Balance with importance_weights
 
-```{r balanceo_iw, warning=FALSE, message=FALSE, error=TRUE}
+```{r balanceo_iw, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 # peso de las presencias = razon de clases del conjunto de entrenamiento
 n_pres <- sum(train$class == "presence")
 n_abs  <- sum(train$class == "pseudoabs")
@@ -560,7 +566,7 @@ dt_ms
 
 https://www.tidymodels.org/find/parsnip/ https://parsnip.tidymodels.org//reference/details_rand_forest_ranger.html
 
-```{r rf_ms, warning=FALSE, message=FALSE, error=TRUE}
+```{r rf_ms, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 rf_ms <- parsnip::rand_forest(mtry = tune(), 
                               trees = tune(), 
                               min_n = tune() ) |>
@@ -574,7 +580,7 @@ rf_ms
 
 #### LightGBM
 
-```{r lgbm_ms, warning=FALSE, message=FALSE,error=TRUE }
+```{r lgbm_ms, eval=TRUE, warning=FALSE, message=FALSE,error=TRUE }
 library(bonsai)
 lgbm_ms <- parsnip::boost_tree(mtry = tune::tune(), 
                                trees = tune::tune(), 
@@ -587,7 +593,7 @@ lgbm_ms <- parsnip::boost_tree(mtry = tune::tune(),
 
 #### XGBoost
 
-```{r xgboost_ms, warning=FALSE, message=FALSE, error=TRUE}
+```{r xgboost_ms, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 xgb_ms <- parsnip::boost_tree(mtry = tune::tune(), 
                               trees = tune::tune(), 
                               tree_depth = tune::tune(),
@@ -691,7 +697,7 @@ dt_wflow
 
 ##### Random Forest
 
-```{r workflow_rf,  warning=FALSE, message=FALSE,error=TRUE }
+```{r workflow_rf, eval=TRUE,  warning=FALSE, message=FALSE,error=TRUE }
 rf_wflow <- workflows::workflow() |>
   workflows::add_recipe(receta) |>
   workflows::add_model(rf_ms) 
@@ -700,7 +706,7 @@ rf_wflow
 
 ##### LightGBM
 
-```{r workflow_lgbm,  warning=FALSE, message=FALSE, error=TRUE}
+```{r workflow_lgbm, eval=TRUE,  warning=FALSE, message=FALSE, error=TRUE}
 lgbm_wflow <- workflows::workflow() |>
     workflows::add_recipe(receta) |>
     workflows::add_model(lgbm_ms) 
@@ -709,7 +715,7 @@ lgbm_wflow
 
 ##### XGBoost
 
-```{r workflow_xgb,  warning=FALSE, message=FALSE, error=TRUE}
+```{r workflow_xgb, eval=TRUE,  warning=FALSE, message=FALSE, error=TRUE}
 xgb_wflow <- workflows::workflow() |> 
     workflows::add_recipe(receta) |> 
     workflows::add_model(xgb_ms) 
@@ -1752,6 +1758,13 @@ rf_pars_fin <- tune::select_best(rf_tuned,
 rf_pars_fin
 ```
 
+Final values from the Bayesian optimisation of the primary scenario, used in this article instead of re-running the tuning:
+
+```{r hyperparametros_rf_fijos, eval=TRUE}
+rf_pars_fin <- tibble::tibble(mtry = 8L, trees = 164L, min_n = 3L)
+rf_pars_fin
+```
+
 ```{r hyperparametros_rf_wdb, warning=FALSE, message=FALSE,error=TRUE }
 rf_pars_fin_wdb <- tune::select_best(rf_tuned_wdb, 
                                      metric = "sens")
@@ -1766,6 +1779,15 @@ lgbm_pars_fin <- tune::select_best(lgbm_tuned,
 lgbm_pars_fin
 ```
 
+Final values from the Bayesian optimisation of the primary scenario, used in this article instead of re-running the tuning:
+
+```{r hyperparametros_lgbm_fijos, eval=TRUE}
+lgbm_pars_fin <- tibble::tibble(mtry = 7L, trees = 614L, tree_depth = 5L,
+                                learn_rate = 0.0921055317689482,
+                                loss_reduction = 1e-10)
+lgbm_pars_fin
+```
+
 ```{r hyperparametros_lgbm_wdb, warning=FALSE, message=FALSE, error=TRUE}
 lgbm_pars_fin_wdb <- tune::select_best(lgbm_tuned_wdb, 
                                    metric = "sens")
@@ -1777,6 +1799,15 @@ lgbm_pars_fin_wdb
 ```{r hyperparametros_xgboost, warning=FALSE, message=FALSE, error=TRUE}
 xgb_pars_fin <- tune::select_best(xgb_tuned, 
                                    metric = "sens")
+xgb_pars_fin
+```
+
+Final values from the Bayesian optimisation of the primary scenario, used in this article instead of re-running the tuning:
+
+```{r hyperparametros_xgboost_fijos, eval=TRUE}
+xgb_pars_fin <- tibble::tibble(mtry = 9L, trees = 142L, tree_depth = 10L,
+                                learn_rate = 0.218836033191595,
+                                loss_reduction = 0.0068420063591356)
 xgb_pars_fin
 ```
 
@@ -1916,7 +1947,7 @@ dt_wflow_fin_wdb
 
 #### Random Forest
 
-```{r, warning=FALSE, message=FALSE, error=TRUE}
+```{r, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 rf_wflow_fin <- rf_wflow |>
     tune::finalize_workflow(rf_pars_fin)
 rf_wflow_fin
@@ -1930,7 +1961,7 @@ rf_wflow_fin_wdb
 
 #### LightGBM
 
-```{r, warning=FALSE, message=FALSE, error=TRUE}
+```{r, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 lgbm_wflow_fin <- lgbm_wflow |>
     tune::finalize_workflow(lgbm_pars_fin)
 lgbm_wflow_fin
@@ -1944,7 +1975,7 @@ lgbm_wflow_fin_wdb
 
 #### XGBoost
 
-```{r, warning=FALSE, message=FALSE, error=TRUE}
+```{r, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 xgb_wflow_fin <- xgb_wflow |>
     tune::finalize_workflow(xgb_pars_fin)
 xgb_wflow_fin
@@ -2070,7 +2101,7 @@ dt_fitted_wdb
 
 #### Random Forest
 
-```{r ent_mod_rf, warning=FALSE, message=FALSE, error=TRUE}
+```{r ent_mod_rf, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 rf_fitted <- fit(rf_wflow_fin, train_iw)
 rf_fitted
 ```
@@ -2082,7 +2113,7 @@ rf_fitted_wdb
 
 #### LightGBM
 
-```{r ent_mod_lgbm,warning=FALSE, message=FALSE, error=TRUE}
+```{r ent_mod_lgbm, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 lgbm_fitted <- fit(lgbm_wflow_fin, train)
 lgbm_fitted
 ```
@@ -2094,7 +2125,7 @@ lgbm_fitted_wdb
 
 #### XGBoost
 
-```{r ent_mod_xgboost,warning=FALSE, message=FALSE, error=TRUE}
+```{r ent_mod_xgboost, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 xgb_fitted <- fit(xgb_wflow_fin, train_iw)
 xgb_fitted
 ```
@@ -2538,7 +2569,7 @@ metrics_class(test = data_2025,
 
 ##### Internal
 
-```{r evaluation_rf_internal, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluation_rf_internal, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2562,7 +2593,7 @@ metrics_class(test = test,
 
 ##### External 2025
 
-```{r evaluation_rf_external_b, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluation_rf_external_b, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2590,7 +2621,7 @@ metrics_class(test = data_2025,
 
 ##### Internal
 
-```{r evaluation_lgbm_internal, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluation_lgbm_internal, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2614,7 +2645,7 @@ metrics_class(test = test,
 
 ##### External 2025
 
-```{r evaluation_lgbm_external_b, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluation_lgbm_external_b, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2642,7 +2673,7 @@ metrics_class(test = data_2025,
 
 ##### Internal
 
-```{r evaluacion_xgboost_internal, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluacion_xgboost_internal, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2668,7 +2699,7 @@ metrics_class(test = test,
 
 ##### External 2025
 
-```{r evaluation_xgboost_external_b, warning=FALSE, message=FALSE, error=TRUE}
+```{r evaluation_xgboost_external_b, eval=TRUE, warning=FALSE, message=FALSE, error=TRUE}
 library(magrittr)
 
 
@@ -2857,8 +2888,62 @@ ensemble_models <- list(
 
 ```
 
+## Consensus of the three algorithms
+
+The surface of the risk map is the mean of the probabilities of random forest, LightGBM and XGBoost. Here it is computed for the test and the 2025 external data and compared with each algorithm through the area under the ROC curve (AUC).
+
+```{r consenso_tres, eval=TRUE}
+prob_models <- function(new_data) {
+  p <- list(`Random Forest` = rf_fitted,
+            LightGBM        = lgbm_fitted,
+            XGBoost         = xgb_fitted) |>
+    purrr::map(\(m) predict(m, new_data = new_data, type = "prob")$.pred_presence)
+  p$Consensus <- (p[[1]] + p[[2]] + p[[3]]) / 3
+  p
+}
+
+auc_table <- function(new_data) {
+  obs <- as.numeric(new_data$class == "presence")
+  p   <- prob_models(new_data)
+  tibble::tibble(model = names(p),
+                 AUC   = purrr::map_dbl(p, \(x) Metrics::auc(obs, x)))
+}
+
+dplyr::left_join(
+  auc_table(test) |> dplyr::rename(`AUC test` = AUC),
+  auc_table(data_2025) |> dplyr::rename(`AUC 2025` = AUC),
+  by = "model"
+) |>
+  dplyr::mutate(dplyr::across(where(is.numeric), \(x) round(x, 3))) |>
+  knitr::kable()
+```
+
+### Taylor diagram
+
+`taylor_stats()` and `plot_taylor()` place each model by its correlation with the observed class (angle), the normalised standard deviation of its predictions (radius) and the centred RMS difference (distance to the reference). The diagram is descriptive and is not used to select models.
+
+```{r taylor_tres, eval=TRUE, fig.width=6.5, fig.height=5.5}
+d_taylor <- function(new_data) {
+  obs <- as.numeric(new_data$class == "presence")
+  p   <- prob_models(new_data)
+  purrr::imap(p, \(x, nm) tibble::tibble(model = nm, obs = obs, pred = x)) |>
+    dplyr::bind_rows()
+}
+
+dengueriskcdmx::plot_taylor(dengueriskcdmx::taylor_stats(d_taylor(data_2025)))
+```
+
+### Risk-map surface
+
+The surface is the mean of these three algorithms predicted over the predictors of the whole study area (about 500 m grid). The predictor layers are large and are not distributed with the package; the resulting surface is.
+
+```{r superficie_consenso, eval=TRUE, fig.width=6, fig.height=5}
+terra::plot(dengueriskcdmx::ae_raster("aedes"),
+            main = "Probability of Aedes aegypti presence (consensus)")
+```
+
 ## Session Info
 
-```{r}
-sessioninfo::session_info()
+```{r, eval=TRUE}
+sessioninfo::session_info(pkgs = "attached")
 ```

@@ -1,0 +1,29 @@
+---
+title: "Aedes aegypti machine-learning workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Aedes aegypti machine-learning workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+This page links to the complete workflow used to model the probability of presence of *Aedes aegypti* in the Metropolitan Area of Mexico City (2017--2024): exploratory analysis, preprocessing, twelve algorithms with and without class balancing, hyperparameter tuning by Bayesian optimisation, and evaluation on the test partition and on the 2025 external data.
+
+## Read the workflow
+
+[**Open the workflow (HTML)**](../workflow_aedes.html) with all the code, folded, and the results of the three consensus algorithms.
+
+Only **random forest, LightGBM and XGBoost**, the three algorithms whose mean is the *Ae. aegypti* probability surface of the risk map, are executed in the HTML. For them, the hyperparameters are the final values selected by Bayesian optimisation in the primary scenario, and the tuning code is shown but not run. The other nine algorithms and the tuning take hours and are shown as code only. The HTML also includes the consensus of the three algorithms, a Taylor diagram built with `taylor_stats()` and `plot_taylor()`, and the risk-map surface.
+
+## Run it yourself
+
+Download the Quarto file: [`ml_code_aedes.qmd`](https://github.com/fdzul/dengueriskcdmx/blob/main/workflow/ml_code_aedes.qmd). It uses the data and functions of this package (`ae_aegypti_2017_2024_train`, `ae_aegypti_2017_2024_test`, `ae_aegypti_2025`, `metrics_class()`), so no other file is needed. To run all the algorithms and the tuning, set `eval: true` in the header of the file.
+
+```r
+install.packages("dengueriskcdmx", repos = "https://fdzul.r-universe.dev")
+quarto::quarto_render("ml_code_aedes.qmd")
+```
+
+## Related functions
+
+`metrics_class()`, `topsis_rank()`, `plot_topsis()`, `taylor_stats()` and `plot_taylor()`: see the [reference](../reference/index.html).

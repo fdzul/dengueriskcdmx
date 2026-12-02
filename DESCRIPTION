@@ -30,13 +30,13 @@ Authors@R: c(
            comment = c(ORCID = "https://orcid.org/0009-0005-6540-8626")))
 Description: Data, rasters and code supporting the dengue transmission risk map of the Mexico City
     Metropolitan Area. Includes the Aedes aegypti ovitrap presence and
-    pseudo-absence data with nine environmental and socio-demographic predictors
+    pseudo-absence data with nine environmental and sociodemographic predictors
     (2017-2024, with training and test partitions), the external validation
     data (2025), the study area, and the code of the machine-learning workflow (available as an article on the package website). Also provides, in 'inst/extdata', the
     rasters (about 500 m) of the probability of Aedes aegypti occurrence, the
     probability of confirmed imported dengue cases, and the five-level
     epidemiological risk map, all derived from the consensus (mean of the
-    probabilities) of Random Forest, LightGBM and XGBoost models.
+    probabilities) of Random Forest, 'LightGBM' and 'XGBoost' models.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
@@ -85,7 +85,10 @@ Suggests:
     tidyterra,
     parallel,
     Metrics,
-    pheatmap
+    pheatmap,
+    ranger,
+    xgboost,
+    lightgbm
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
 VignetteBuilder: knitr

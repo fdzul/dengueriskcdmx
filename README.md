@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 [![R-universe](https://fdzul.r-universe.dev/badges/dengueriskcdmx)](https://fdzul.r-universe.dev/dengueriskcdmx)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://fdzul.github.io/dengueriskcdmx/LICENSE.html)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Python version](https://img.shields.io/badge/Python%20version-dengueriskcdmx--py-3776AB?logo=python&logoColor=white)](https://github.com/fdzul/dengueriskcdmx-py)
 [![Docs](https://img.shields.io/badge/docs-pkgdown-1f4e79)](https://fdzul.github.io/dengueriskcdmx/)
