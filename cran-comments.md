@@ -23,7 +23,7 @@ On the local macOS check, a warning that the `sf` package was built under a newe
 ## Notes for the reviewer
 
 * The long, interactive articles (maps and the full machine-learning workflow) are built only for the package website (`vignettes/articles`, excluded with `.Rbuildignore`), so the source package stays small (about 1.2 MB). The one vignette in the package is light and runs in a few seconds.
-* The ovitrap records come from the Mexico City health services' surveillance network. The data are distributed with the authorization of the data owner (CENAPRECE).
+* The ovitrap records come from the Mexico City health services' surveillance network (VEIM/CENAPRECE) and are released here to reproduce the risk map.
 * Examples that fit models are wrapped in `\donttest{}`.
 
 ## Downstream dependencies
