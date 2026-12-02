@@ -31,7 +31,7 @@ remotes::install_github("fdzul/dengueriskcdmx")
 
 Each data set has the class (`presence` / `pseudoabs`), nine predictors (`built`, `tree`, `ndvi`, `prcp`, `ia`, `ice`, `im`, `pop`, `hfp`) and the point geometry. The partition is 80/20, stratified by class, with seed 12345.
 
-The Quarto code of the machine-learning workflow (`ml_code_ae_aegypti.qmd` and `ml_code_dengue.qmd`) is provided as vignettes.
+The code of the *Ae. aegypti* machine-learning workflow (`ml_code_aedes.qmd`) is available as an article on the [package website](https://fdzul.github.io/dengueriskcdmx/).
 
 Three rasters (about 500 m) are shipped in `inst/extdata`, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models:
 

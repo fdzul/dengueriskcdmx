@@ -1,0 +1,76 @@
+---
+title: "Introduction to dengueriskcdmx"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to dengueriskcdmx}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6,
+  fig.height = 5,
+  eval = requireNamespace("terra", quietly = TRUE)
+)
+```
+
+```{r setup}
+library(dengueriskcdmx)
+```
+
+`dengueriskcdmx` contains the prediction surfaces and the data behind the
+dengue risk map of the Metropolitan Area of Mexico City, plus a few functions
+to evaluate and compare classification models. This vignette is deliberately
+light. The interactive maps and the full modelling workflow are available as
+articles on the package website: <https://fdzul.github.io/dengueriskcdmx/>.
+
+## Prediction surfaces
+
+`ae_raster()` reads the surfaces shipped with the package as `SpatRaster`
+objects: the probability of *Aedes aegypti* presence (`"aedes"`), the
+probability of dengue transmission (`"dengue"`) and the epidemiological risk
+(`"risk"`).
+
+```{r aedes}
+aedes <- ae_raster("aedes")
+terra::plot(aedes, main = "Probability of Aedes aegypti presence")
+```
+
+```{r dengue}
+dengue <- ae_raster("dengue")
+terra::plot(dengue, main = "Probability of dengue transmission")
+```
+
+## Data
+
+The ovitrap data used to fit the *Aedes aegypti* models, with the training and
+test split, are included:
+
+```{r data}
+dim(ae_aegypti_2017_2024_train)
+dim(ae_aegypti_2017_2024_test)
+```
+
+## Evaluating and comparing models
+
+`metrics_class()` computes classification metrics of a fitted workflow on the
+training and test sets. `topsis_rank()` and `taylor_stats()` summarise several
+models in one score or in a Taylor diagram. Both are **descriptive** tools,
+not selection criteria. Illustrative values:
+
+```{r topsis}
+x <- data.frame(
+  model = c("A", "B", "C", "D"),
+  tss   = c(0.80, 0.75, 0.60, 0.70),
+  auc   = c(0.95, 0.93, 0.85, 0.90),
+  gap   = c(0.02, 0.05, 0.20, 0.10)
+)
+topsis_rank(x, criteria = c("tss", "auc", "gap"),
+            benefit = c(TRUE, TRUE, FALSE), id = "model")
+```
+
+See `?metrics_class`, `?topsis_rank`, `?plot_topsis`, `?taylor_stats` and
+`?plot_taylor` for details and examples.

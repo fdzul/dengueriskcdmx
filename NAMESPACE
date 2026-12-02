@@ -2,4 +2,9 @@
 
 export(ae_raster)
 export(ae_raster_path)
+export(metrics_class)
+export(plot_taylor)
+export(plot_topsis)
+export(taylor_stats)
+export(topsis_rank)
 importFrom(sf,st_geometry)

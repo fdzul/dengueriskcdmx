@@ -11,10 +11,6 @@ format:
 title-block-banner: true
 editor: visual
 #bibliography: references.bib
-vignette: >
-  %\VignetteIndexEntry{Machine-learning workflow: Aedes aegypti}
-  %\VignetteEngine{quarto::html}
-  %\VignetteEncoding{UTF-8}
 execute:
   eval: false
 ---
@@ -38,11 +34,9 @@ library(parallel)
 library(doParallel)
 library(discrim)
 library(kknn)
-source("metrics_class.R")
-load("ae_aedes_2025_layers_sfa_2k.RData")
-data_2025 <- data_lyr; rm(data_lyr)
-data_2025 <- data_2025 |>
-  dplyr::select(-temperatura,  -tmin, -elevation)
+library(dengueriskcdmx)   # data, study area and metrics_class()
+## External validation data (2025), provided by the package
+data_2025 <- dengueriskcdmx::ae_aegypti_2025
 ```
 
 ## Load the dengue dataset and the area of interes
@@ -50,13 +44,13 @@ data_2025 <- data_2025 |>
 ```{r load_dataset, warning=FALSE, message=FALSE, error=TRUE}
 
 # Step 1.1 load the dataset ####
-load("ae_aedes_2017_2024_layers_sfa_2k.RData")
-data <- data_lyr; rm(data_lyr)
-data <- data |>
-  dplyr::select(-temperatura, -tmin, -elevation)
+# The package data already exclude the circular predictors (temperature,
+# minimum temperature and elevation). The `split` column is dropped because the
+# 80/20 partition is reproduced below with the same seed.
+data <- dengueriskcdmx::ae_aegypti_2017_2024 |>
+  dplyr::select(-split)
 # Step 1.2 load the area of interes ####
-load("aoi.RData")
-aoi <- mzmv; rm(mzmv)
+aoi <- dengueriskcdmx::aoi
 ```
 
 ### map of the study area and the dataset
@@ -137,7 +131,19 @@ data |>
            tl.col="black")
 ```
 
-![](corrmat_data_aedes_aegypti_2017_2024_sfa.png)
+Clustered correlation map of the predictors (`pheatmap::pheatmap()`):
+
+```{r multi_EDA_cim}
+#| fig-width: 7
+#| fig-height: 7
+data |>
+  sf::st_drop_geometry() |>
+  dplyr::select(dplyr::where(is.numeric)) |>
+  stats::cor() |>
+  pheatmap::pheatmap(color = rev(grDevices::hcl.colors(100, "Spectral")),
+                     breaks = seq(-1, 1, length.out = 101))
+```
+
 
 ```{r}
 library(see) # for plotting
@@ -2821,58 +2827,6 @@ metricas_cv_long <- purrr::imap_dfr(tuned_models, function(x, nombre)
            error = function(e) NULL))
 ```
 
-## Save the results
-
-```{r save_results}
-save(train, test, train_iw, umbrales, metricas_cv_long,
-     maxnet_fitted,
-     maxnet_fitted_wdb,
-     maxnet_pars_fin,
-     maxnet_pars_fin_wdb,
-     lr_fitted,
-     lr_fitted_wdb,
-     lre_fitted,
-     lre_fitted_wdb,
-     lre_pars_fin,
-     lre_pars_fin_wdb,
-     gam_fitted,
-     gam_fitted_wdb,
-     gam_pars_fin,
-     gam_pars_fin_wdb,
-     mars_fitted,
-     mars_fitted_wdb,
-     mars_pars_fin,
-     mars_pars_fin_wdb,
-     nbay_fitted,
-     nbay_fitted_wdb,
-     nbay_pars_fin, 
-     nbay_pars_fin_wdb,
-     knn_fitted_wdb,
-     knn_fitted,
-     knn_pars_fin,
-     knn_pars_fin_wdb,
-     dt_fitted,
-     dt_fitted_wdb,
-     dt_pars_fin,
-     dt_pars_fin_wdb,
-     rf_fitted,
-     rf_fitted_wdb, rf_pars_fin_wdb, rf_pars_fin,
-     lgbm_fitted,
-     lgbm_fitted_wdb,
-     lgbm_pars_fin,
-     lgbm_pars_fin_wdb,
-     xgb_fitted,
-     xgb_fitted_wdb,
-     xgb_pars_fin,
-     xgb_pars_fin_wdb,
-     mlp_fitted,
-     mlp_fitted_wdb,
-     mlp_pars_fin,
-     mlp_pars_fin_wdb, 
-     file = "enm_ml_ae_aegypti_2017_2024_tune_bayes_scv5_sfa_2k_sin_cir.RData")
-
-```
-
 ```{r ensemble_models_list, warning=FALSE, message=FALSE}
 ensemble_models <- list(
   "MaxNet"                     = list(wflow = maxnet_wflow_fin,     data = train),
@@ -2901,8 +2855,6 @@ ensemble_models <- list(
   "MLP (wdb)"                   = list(wflow = mlp_wflow_fin_wdb,    data = train)
 )
 
-save(ensemble_models,
-     file = "ensemble_models_enm_ml_ae_aegypti_2017_2024_tune_bayes_scv5_sfa_2k_sin_cir.RData")
 ```
 
 ## Session Info

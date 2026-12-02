@@ -4,23 +4,36 @@
 \name{dengueriskcdmx-package}
 \alias{dengueriskcdmx}
 \alias{dengueriskcdmx-package}
-\title{dengueriskcdmx: Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area}
+\title{dengueriskcdmx: Dengue Transmission Risk Map of the Mexico City Metropolitan Area}
 \description{
-Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the Quarto code of the machine-learning workflow (in the vignettes). Also provides, in 'inst/extdata', the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
+Data, rasters and code supporting the dengue transmission risk map of the Mexico City Metropolitan Area. Includes the Aedes aegypti ovitrap presence and pseudo-absence data with nine environmental and socio-demographic predictors (2017-2024, with training and test partitions), the external validation data (2025), the study area, and the code of the machine-learning workflow (available as an article on the package website). Also provides, in 'inst/extdata', the rasters (about 500 m) of the probability of Aedes aegypti occurrence, the probability of confirmed imported dengue cases, and the five-level epidemiological risk map, all derived from the consensus (mean of the probabilities) of Random Forest, LightGBM and XGBoost models.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/fdzul/dengueriskcdmx}
+  \item \url{https://fdzul.github.io/dengueriskcdmx/}
+  \item Report bugs at \url{https://github.com/fdzul/dengueriskcdmx/issues}
+}
+
 }
 \author{
-\strong{Maintainer}: Felipe Antonio Dzul Manzanilla \email{felipe.dzul.m@gmail.com} (\href{https://orcid.org/orcid.org/0000-0002-2085-9141}{ORCID})
+\strong{Maintainer}: Felipe Antonio Dzul Manzanilla \email{felipe.dzul.m@gmail.com} (\href{https://orcid.org/0000-0002-2085-9141}{ORCID})
 
 Authors:
 \itemize{
-  \item Felipe Antonio Dzul Manzanilla \email{felipe.dzul.m@gmail.com} (\href{https://orcid.org/orcid.org/0000-0002-2085-9141}{ORCID})
+  \item Felipe Antonio Dzul Manzanilla \email{felipe.dzul.m@gmail.com} (\href{https://orcid.org/0000-0002-2085-9141}{ORCID})
 }
 
 Other contributors:
 \itemize{
-  \item Fabian Correa-Morales \email{fabiancorrea@msn.com} (\href{https://orcid.org/orcid.org/0000-0002-6193-1242}{ORCID}) [contributor]
+  \item Fabian Correa-Morales \email{fabiancorrea@msn.com} (\href{https://orcid.org/0000-0002-6193-1242}{ORCID}) [contributor]
   \item Heron Huerta (\href{https://orcid.org/0000-0002-7935-9758}{ORCID}) [contributor]
   \item María D. Mejía-Guevara [contributor]
+  \item Héctor Gómez-Dantés (\href{https://orcid.org/0000-0002-2025-3641}{ORCID}) [contributor]
+  \item Eduardo Dávalos Becerril (\href{https://orcid.org/0009-0005-6540-8626}{ORCID}) [contributor]
 }
 
 }

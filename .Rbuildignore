@@ -9,3 +9,11 @@
 ^CITATION\.cff$
 ^\.zenodo\.json$
 ^pkgdown$
+^\.DS_Store$
+^.*/\.DS_Store$
+^\.RData$
+^\.Rhistory$
+^\.gitignore$
+^vignettes/\.gitignore$
+^vignettes/articles$
+^vignettes/\.RData$

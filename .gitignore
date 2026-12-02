@@ -3,3 +3,10 @@
 .RData
 .Ruserdata
 inst/doc
+.DS_Store
+*.Rcheck/
+*.tar.gz
+check_salida.txt
+Rplots.pdf
+.Rhistory
+.RData

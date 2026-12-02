@@ -1,18 +1,18 @@
 Package: dengueriskcdmx
 Type: Package
-Title: Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area
+Title: Dengue Transmission Risk Map of the Mexico City Metropolitan Area
 Version: 0.1.0
 Authors@R: c(
     person(given = "Felipe Antonio",
            family = "Dzul Manzanilla",
            role = c("aut", "cre"),
            email = "felipe.dzul.m@gmail.com",
-           comment = c(ORCID = "orcid.org/0000-0002-2085-9141")),
+           comment = c(ORCID = "https://orcid.org/0000-0002-2085-9141")),
     person(given = "Fabian",
            family = "Correa-Morales",
            role = c("ctb"),
            email = "fabiancorrea@msn.com",
-           comment = c(ORCID = "orcid.org/0000-0002-6193-1242")),
+           comment = c(ORCID = "https://orcid.org/0000-0002-6193-1242")),
     person(given = "Heron",
            family = "Huerta",
            role = c("ctb"),
@@ -23,16 +23,16 @@ Authors@R: c(
     person(given = "Héctor",
            family = "Gómez-Dantés",
            role = c("ctb"),
-           comment = c(ORCID = "0000-0002-2025-3641")),
+           comment = c(ORCID = "https://orcid.org/0000-0002-2025-3641")),
     person(given = "Eduardo",
            family = "Dávalos Becerril",
            role = c("ctb"),
-           comment = c(ORCID = "0009-0005-6540-8626")))
+           comment = c(ORCID = "https://orcid.org/0009-0005-6540-8626")))
 Description: Data, rasters and code supporting the dengue transmission risk map of the Mexico City
     Metropolitan Area. Includes the Aedes aegypti ovitrap presence and
     pseudo-absence data with nine environmental and socio-demographic predictors
     (2017-2024, with training and test partitions), the external validation
-    data (2025), the study area, and the Quarto code of the machine-learning workflow (in the vignettes). Also provides, in 'inst/extdata', the
+    data (2025), the study area, and the code of the machine-learning workflow (available as an article on the package website). Also provides, in 'inst/extdata', the
     rasters (about 500 m) of the probability of Aedes aegypti occurrence, the
     probability of confirmed imported dengue cases, and the five-level
     epidemiological risk map, all derived from the consensus (mean of the
@@ -43,7 +43,6 @@ LazyData: true
 Depends: R (>= 4.1.0), sf
 Suggests: 
     terra,
-    quarto,
     bonsai,
     correlation,
     corrplot,
@@ -83,7 +82,13 @@ Suggests:
     rmarkdown,
     rgeomex,
     viridis,
-    tidyterra
+    tidyterra,
+    parallel,
+    Metrics,
+    pheatmap
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
-VignetteBuilder: quarto, knitr
+VignetteBuilder: knitr
+Additional_repositories: https://fdzul.r-universe.dev
+URL: https://github.com/fdzul/dengueriskcdmx, https://fdzul.github.io/dengueriskcdmx/
+BugReports: https://github.com/fdzul/dengueriskcdmx/issues
