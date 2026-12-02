@@ -19,3 +19,4 @@
 ^vignettes/\.RData$
 ^workflow$
 ^cran-comments\.md$
+^CRAN-SUBMISSION$
