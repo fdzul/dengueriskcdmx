@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "dengueriskcdmx: Data, Rasters and Code for the Dengue Transmission Risk Map of the Mexico City Metropolitan Area"
+title: "dengueriskcdmx: Data, Rasters and Code for Mapping the Potential Risk of Dengue Transmission in the Metropolitan Area of Mexico City"
 type: software
 doi: 10.5281/zenodo.24739599
 version: 0.1.0
